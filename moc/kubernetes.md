@@ -4,9 +4,6 @@ aliases:
   - "moc kubernetes"
   - "moc k8s"
 type: moc
-classification: QA76
-classification_label: "Computer software"
-classification_source: lcc
 primary_moc: compute-infrastructure
 related_mocs:
   - "Compute Infrastructure"

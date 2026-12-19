@@ -5,9 +5,6 @@ aliases:
   - "moc cloud hosting"
   - "moc cloud"
 type: moc
-classification: T58.5
-classification_label: "Information technology"
-classification_source: lcc
 primary_moc: compute-infrastructure
 related_mocs:
   - "Compute Infrastructure"

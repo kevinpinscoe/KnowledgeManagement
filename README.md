@@ -19,21 +19,21 @@ The system separates four concerns:
 Folders                 = storage
 Maps of Content (MOCs)  = navigation and context
 Links and backlinks     = relationships
-LCC-inspired metadata   = broad subject orientation
+Frontmatter             = metadata: title, primary_moc, related_mocs, tags
 ```
 
 A note has one location on disk, but it can be linked from several MOCs. This keeps the folder structure shallow without forcing a note into only one subject.
 
-The classification model is inspired by the Library of Congress Classification (LCC). It is used as a practical routing aid, not as a claim of formal library cataloging.
+There is no classification scheme. A note is filed by its `primary_moc` frontmatter, which names the MOC it belongs to, and its filename is a plain slug of its title. An earlier version of this example used Library of Congress Classification (LCC) codes as shelf markers; that layer has been removed (see [`notes/why-use-lcc-classifications.md`](notes/why-use-lcc-classifications.md) for the historical rationale).
 
 ## Included MOC-to-note example
 
 The clearest example in this repository is:
 
 - [`moc/linux.md`](moc/linux.md) — a topic-level Map of Content
-- [`notes/qa76-linux-systemd-timers.md`](notes/qa76-linux-systemd-timers.md) — an evergreen note linked from that MOC
+- [`notes/linux-systemd-timers.md`](notes/linux-systemd-timers.md) — an evergreen note linked from that MOC
 
-The note uses `qa76` as a broad shelf marker for computer software. Its detailed metadata and human-readable title remain in frontmatter, while the Linux MOC provides the main navigation path.
+The note's frontmatter sets `primary_moc: linux`, which files it under the Linux MOC. Its human-readable title stays in frontmatter, while the Linux MOC provides the main navigation path.
 
 Conceptually:
 
@@ -46,7 +46,7 @@ On disk:
 
 ```text
 moc/linux.md
-notes/qa76-linux-systemd-timers.md
+notes/linux-systemd-timers.md
 ```
 
 The same note could later be linked from MOCs for automation, operations, or systemd without being copied or moved.
@@ -56,32 +56,29 @@ The same note could later be linked from MOCs for automation, operations, or sys
 When adding a note:
 
 1. Decide whether the material is an evergreen note, MOC, runbook, reference, or journal entry.
-2. Identify its main subject and consult the relevant `lcc/lcco-*.md` outline when classification is useful.
+2. Identify the most specific MOC it belongs to; that MOC's slug becomes the note's `primary_moc`.
 3. Start from the matching file in `templates/`.
-4. Give the file a lowercase, hyphenated name. Evergreen notes may use a broad lowercase LCC-style prefix.
-5. Add a human-friendly title and classification metadata in frontmatter.
-6. Link the note from the most relevant MOC and add related MOC links where they improve retrieval.
+4. Name the file `<slug>.md` from its title: lowercase, hyphenated, with no prefix.
+5. Add a human-friendly title, `primary_moc`, any `related_mocs`, and optional tags in frontmatter.
+6. Link the note from its primary MOC and add related MOC links where they improve retrieval.
 7. Revisit MOCs as the collection grows; they are curated navigation pages, not automatic indexes.
 
-For example, a Linux note may be classified broadly under computer software:
+For example, a Linux note is filed under the Linux MOC:
 
 ```yaml
 title: "Linux systemd timers"
 type: note
-classification: QA76
-classification_label: Computer software
-classification_source: lcc
-primary_moc: Linux
+primary_moc: linux
 tags:
   - linux
   - systemd
   - automation
 ```
 
-The resulting filename is descriptive but intentionally less formal than a complete library call number:
+The resulting filename is the title's slug:
 
 ```text
-notes/qa76-linux-systemd-timers.md
+notes/linux-systemd-timers.md
 ```
 
 ## Repository layout
@@ -89,7 +86,6 @@ notes/qa76-linux-systemd-timers.md
 ```text
 .
 ├── README.md       — public introduction to the example
-├── AGENTS.md       — repository guidance for coding and AI agents
 ├── home.md         — Obsidian entry point for the published sample
 ├── .obsidian/      — sanitized Obsidian settings for testing the sample
 ├── moc/            — Maps of Content used for navigation
@@ -97,7 +93,6 @@ notes/qa76-linux-systemd-timers.md
 ├── runbooks/       — procedural notes
 ├── references/     — source summaries and external research
 ├── templates/      — reusable note skeletons
-├── lcc/            — local LCC lookup material
 ├── attachments/    — supporting files used by notes
 ├── journal/        — dated notes when included in a vault
 ├── archive/        — retired or superseded material
@@ -113,9 +108,9 @@ Some directories are empty placeholders because this repository demonstrates the
 - Keep filenames lowercase, with hyphens instead of spaces.
 - Keep ordinary notes in `notes/` and navigation pages in `moc/`.
 - Prefer shallow folders and explicit links over deep topic trees.
-- Use frontmatter for display titles, aliases, classifications, tags, and status.
+- Use frontmatter for display titles, aliases, `primary_moc`, related MOCs, tags, and status.
 - Use MOCs as curated entry points rather than exhaustive generated lists.
-- Treat `lcc/` as a lookup aid for broad classification decisions.
+- File every note by `primary_moc`; there is no classification code in filenames or frontmatter.
 - MOC files must use this section order: **Overview → Child MOCs → Notes → Related MOCs**. Child MOCs must always come before Notes so the drill-down path is visible before individual note listings. Level-specific names (`## Second-level MOCs`, `## Third-level MOCs`) are acceptable alternatives to `## Child MOCs`. Empty `## Notes` sections are fine — a MOC with no notes yet is a valid placeholder in the hierarchy.
 
 See [`rules/file-naming-rules.md`](rules/file-naming-rules.md), [`rules/rules-directory-layout.md`](rules/rules-directory-layout.md), [`rules/moc-section-order.md`](rules/moc-section-order.md), and the files in [`templates/`](templates/) for the detailed working conventions represented by this example.
@@ -124,7 +119,7 @@ See [`rules/file-naming-rules.md`](rules/file-naming-rules.md), [`rules/rules-di
 
 You can browse the Markdown files directly or open the repository as an Obsidian vault. If you adapt the approach, copy the ideas and templates that are useful rather than assuming this reduced public sample is a complete, ready-made personal vault.
 
-Contributors and automated agents should read [`AGENTS.md`](AGENTS.md) before changing content. In particular, changes must remain scoped to this public repository and must not import material from the separate private vault.
+Changes must remain scoped to this public repository and must not import material from the separate private vault.
 
 ## Related: Personal Context Management
 

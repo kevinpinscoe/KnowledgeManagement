@@ -16,7 +16,6 @@ When scaffolding or repairing the repository, create every required directory an
 - `notes/`
 - `runbooks/`
 - `references/`
-- `lcc/`
 - `journal/`
 - `attachments/`
 - `templates/`
@@ -52,7 +51,7 @@ The obsolete uppercase `Ingest/` directory has been removed. Do not recreate it 
 
 These directories are not required and are absent from this public example. Do not create them solely to match the private vault. They are recognized and governed by this rule only if a user deliberately adds them:
 
-- `uncategorized/` — temporary holding area for notes that arrived without a clear home. If present, triage regularly; notes here should either be promoted, linked, classified, archived, or deleted.
+- `uncategorized/` — temporary holding area for notes that arrived without a clear home. If present, triage regularly; notes here should either be promoted, linked, filed under a MOC, archived, or deleted.
 
 ## Example Layout
 
@@ -64,14 +63,11 @@ The following tree shows the expected organization. Files marked as examples are
 ├── moc/
 │   └── linux.md                             # example
 ├── notes/
-│   └── qa76-linux-kernel.md                 # example
+│   └── linux-kernel.md                      # example
 ├── runbooks/
 │   └── check-loaded-kernel-modules.md       # example
 ├── references/
 │   └── linux-kernel-documentation.md        # example
-├── lcc/
-│   ├── lcco-q.md                            # example — Science class outline from LoC
-│   └── lcco-t.md                            # example — Technology class outline from LoC
 ├── journal/
 │   └── 2026-06-15.md                        # example
 ├── attachments/
@@ -87,7 +83,7 @@ The following tree shows the expected organization. Files marked as examples are
 ├── docs/
 │   └── vault-design-reference.md            # example
 ├── scripts/
-│   └── download-lcc-outline.sh             # example
+│   └── check-vault.sh                      # example
 ├── rules/
 │   └── rules-directory-layout.md           # example
 ├── ingest/                                  # inbound holding (empty placeholder here)
@@ -98,10 +94,9 @@ The following tree shows the expected organization. Files marked as examples are
 ## Placement Rules
 
 - Put map-of-content notes in `moc/`.
-- Put evergreen notes in `notes/` using a broad lowercase LCC-style prefix in the filename when useful (e.g. `qa76-linux-systemd-timers.md`). Group by topic subdirectory only when volume warrants it.
+- Put evergreen notes in `notes/`, named `<slug>.md` from the title (e.g. `linux-systemd-timers.md`), and file them by `primary_moc`. Do not add a classification prefix. Group by topic subdirectory only when volume warrants it.
 - Put step-by-step operational procedures in `runbooks/`.
 - Put source summaries, documentation links, and external research notes in `references/`.
-- Put LCC outline files downloaded from the Library of Congress in `lcc/`. When classifying a new note or MOC, read the relevant `lcco-<class>.md` file to identify the correct class code and label.
 - Put dated daily notes in `journal/` using `YYYY-MM-DD.md`.
 - Put images, PDFs, and other supporting files in `attachments/`.
 - Put reusable note templates in `templates/`.
@@ -109,5 +104,5 @@ The following tree shows the expected organization. Files marked as examples are
 - Put reference material used when researching and shaping vault structure in `docs/`. Track and push all files not excluded by `.gitignore`.
 - Put utility scripts for ingesting articles or modifying vault content in `scripts/`.
 - Put vault ground rules in `rules/`. If a requested change conflicts with a rule, prefer the rule or explicitly document the exception.
-- If `uncategorized/` exists, triage it regularly — promote, classify, archive, or delete notes; do not leave them there indefinitely.
+- If `uncategorized/` exists, triage it regularly — promote, file under a MOC, archive, or delete notes; do not leave them there indefinitely.
 - Treat `ingest/` and `ingest-holding/` as inbound holding areas. In this public example they are empty placeholders, not active queues; do not infer migration work from them or move unrelated content into them.

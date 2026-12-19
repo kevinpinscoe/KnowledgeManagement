@@ -4,9 +4,6 @@ aliases:
   - "moc compute security"
   - "moc infrastructure security"
 type: moc
-classification: QA76.9.A25
-classification_label: "Computer security"
-classification_source: lcc
 primary_moc: compute-infrastructure
 related_mocs:
   - "Compute Infrastructure"

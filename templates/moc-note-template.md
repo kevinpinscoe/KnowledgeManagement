@@ -3,9 +3,7 @@ title: "{{title}}"
 aliases:
   - "moc {{title}}"
 type: moc
-classification:
-classification_label:
-classification_source: lcc
+# primary_moc names this MOC's PARENT slug; leave blank for a top-level MOC.
 primary_moc:
 related_mocs: []
 tags: []

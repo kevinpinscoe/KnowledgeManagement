@@ -4,9 +4,6 @@ aliases:
   - "moc compute networking"
   - "moc networking"
 type: moc
-classification: TK5105
-classification_label: "Data communications and networking"
-classification_source: lcc
 primary_moc: compute-infrastructure
 related_mocs:
   - "Compute Infrastructure"

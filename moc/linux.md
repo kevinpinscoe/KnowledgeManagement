@@ -2,11 +2,7 @@
 title: "Linux"
 aliases:
   - "moc linux"
-  - "moc qa76 linux"
 type: moc
-classification: QA76
-classification_label: Computer software
-classification_source: lcc
 related_mocs: []
 tags:
   - moc
@@ -28,7 +24,7 @@ None yet.
 
 ## Notes
 
-- [[qa76-linux-systemd-timers|Linux systemd timers]]
+- [[linux-systemd-timers|Linux systemd timers]]
 
 ## Related MOCs
 
