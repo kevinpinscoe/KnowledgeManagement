@@ -3,12 +3,7 @@ title: "Creating a new note"
 aliases:
   - "how to create a new note"
 type: note
-classification: ZA
-classification_label: "Information resources"
-classification_source: lcc
-classification_detail: ZA4050-4480
-classification_detail_label: "Electronic information resources"
-primary_moc: "How to use this Knowledge Base"
+primary_moc: how-to-use-this-knowledge-base
 related_mocs: []
 tags:
   - knowledge-base

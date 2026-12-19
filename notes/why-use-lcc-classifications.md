@@ -4,12 +4,7 @@ aliases:
   - "why use lcc classifications"
   - "why use library of congress classification"
 type: note
-classification: ZA
-classification_label: "Information resources"
-classification_source: lcc
-classification_detail: ZA4050-4480
-classification_detail_label: "Electronic information resources"
-primary_moc: "How to use this Knowledge Base"
+primary_moc: how-to-use-this-knowledge-base
 related_mocs: []
 tags:
   - knowledge-base
@@ -20,6 +15,8 @@ updated: 2026-06-19
 ---
 
 # Why use LCC Classifications?
+
+> **Historical note.** LCC classification has since been removed from this knowledge base. Notes are now filed by `primary_moc` alone, with plain `<slug>.md` filenames and no classification keys. This note is kept to record why the scheme was tried.
 
 Because naming is hard.
 

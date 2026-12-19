@@ -3,10 +3,7 @@ title: "Linux systemd timers"
 aliases:
   - "systemd timers"
 type: note
-classification: QA76
-classification_label: Computer software
-classification_source: lcc
-primary_moc: Linux
+primary_moc: linux
 related_mocs: []
 tags:
   - linux

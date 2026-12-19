@@ -4,9 +4,6 @@ aliases:
   - "moc databases"
   - "moc data storage"
 type: moc
-classification: QA76.9.D3
-classification_label: "Databases and data structures"
-classification_source: lcc
 primary_moc: compute-infrastructure
 related_mocs:
   - "Compute Infrastructure"

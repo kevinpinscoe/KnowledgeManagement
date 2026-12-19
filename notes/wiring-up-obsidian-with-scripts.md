@@ -4,12 +4,7 @@ aliases:
   - "obsidian shell commands"
   - "wire obsidian to vault scripts"
 type: note
-classification: ZA
-classification_label: "Information resources"
-classification_source: lcc
-classification_detail: ZA4050-4480
-classification_detail_label: "Electronic information resources"
-primary_moc: "How to use this Knowledge Base"
+primary_moc: how-to-use-this-knowledge-base
 related_mocs: []
 tags:
   - knowledge-base
@@ -57,13 +52,13 @@ konsole --workdir /path/to/your/vault -e bash -lc './scripts/new-note.sh; echo; 
 1. Install the community plugin `Shell commands`.
 2. Enable it.
 3. Open Shell Commands settings.
-4. Add a command named `Vault: New classified note`.
+4. Add a command named `Vault: New note`.
 5. Paste the terminal command that runs `scripts/new-note.sh`.
 6. Add a command named `Vault: New MOC`.
 7. Paste the terminal command that runs `scripts/new-moc.sh`.
 8. Open `Settings > Hotkeys`.
 9. Search for the shell command names.
-10. Bind `Ctrl+N` to `Vault: New classified note`.
+10. Bind `Ctrl+N` to `Vault: New note`.
 11. Bind `Ctrl+M` to `Vault: New MOC`.
 
 If `Ctrl+N` is already assigned to Obsidian's built-in new note command, remove or change that binding first.
@@ -79,7 +74,6 @@ Noninteractive scripts can be wired directly as command-palette actions:
 Examples:
 
 - `scripts/check-vault.sh`
-- `scripts/find-classification.sh`
 - `scripts/list-unlinked-notes.sh`
 - `scripts/triage-uncategorized.sh`
 

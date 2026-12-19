@@ -4,9 +4,6 @@ aliases:
   - "moc compute infrastructure"
   - "infrastructure"
 type: moc
-classification: T58.5
-classification_label: "Information technology"
-classification_source: lcc
 related_mocs:
   - "Linux"
   - "AI"
